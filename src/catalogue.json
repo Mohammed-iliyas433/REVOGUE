@@ -1,0 +1,95 @@
+{
+  "products": [
+    {
+      "sku": "ETH-KUR-003",
+      "product": "Embroidered Kurta",
+      "category": "Festive AW24",
+      "units": 3200,
+      "cost": 900,
+      "mrp": 1899,
+      "marketPrice": 1499,
+      "weeks": 11,
+      "sellThru": 18,
+      "risk": 93,
+      "image": "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "ACC-DUP-011",
+      "product": "Banarasi Dupatta",
+      "category": "Festive AW24",
+      "units": 1800,
+      "cost": 600,
+      "mrp": 1299,
+      "marketPrice": 999,
+      "weeks": 10,
+      "sellThru": 22,
+      "risk": 89,
+      "image": "https://images.unsplash.com/photo-1610030469668-93510cb67c82?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "WOM-DRS-017",
+      "product": "Silk Midi Dress",
+      "category": "Women SS25",
+      "units": 2380,
+      "cost": 1800,
+      "mrp": 3499,
+      "marketPrice": 3199,
+      "weeks": 6,
+      "sellThru": 32,
+      "risk": 84,
+      "image": "https://images.unsplash.com/photo-1539109132314-3477524c75ca?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "WOM-CORD-022",
+      "product": "Printed Co-ord Set",
+      "category": "Women SS25",
+      "units": 1100,
+      "cost": 1400,
+      "mrp": 2799,
+      "marketPrice": 2499,
+      "weeks": 4,
+      "sellThru": 28,
+      "risk": 62,
+      "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "MEN-BLZ-005",
+      "product": "Linen Blazer",
+      "category": "Men SS25",
+      "units": 840,
+      "cost": 2200,
+      "mrp": 4299,
+      "marketPrice": 3999,
+      "weeks": 9,
+      "sellThru": 45,
+      "risk": 58,
+      "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "MEN-DEN-009",
+      "product": "Cargo Jogger",
+      "category": "Men Casual",
+      "units": 560,
+      "cost": 1600,
+      "mrp": 3199,
+      "marketPrice": 2899,
+      "weeks": 7,
+      "sellThru": 52,
+      "risk": 38,
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "sku": "WOM-KNT-045",
+      "product": "Cashmere Knit",
+      "category": "Women SS25",
+      "units": 900,
+      "cost": 2500,
+      "mrp": 5999,
+      "marketPrice": 5299,
+      "weeks": 2,
+      "sellThru": 12,
+      "risk": 75,
+      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&q=80&w=800"
+    }
+  ]
+}

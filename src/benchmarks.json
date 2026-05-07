@@ -1,0 +1,28 @@
+{
+  "benchmarks": [
+    {
+      "category": "Women SS25",
+      "week4": 55,
+      "week8": 80,
+      "seasonEnds": 14
+    },
+    {
+      "category": "Men SS25",
+      "week4": 45,
+      "week8": 70,
+      "seasonEnds": 16
+    },
+    {
+      "category": "Festive AW24",
+      "week4": 60,
+      "week8": 85,
+      "seasonEnds": 12
+    },
+    {
+      "category": "Men Casual",
+      "week4": 35,
+      "week8": 60,
+      "seasonEnds": 20
+    }
+  ]
+}
