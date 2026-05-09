@@ -111,11 +111,11 @@ async function startServer() {
     res.json({ user: { email: user.email, name: user.name } });
   });
 
-  app.get("/api/catalogue", authenticateToken, (req, res) => {
+  app.get("/api/catalogue", (req, res) => {
     res.json(getCatalogue());
   });
 
-  app.post("/api/catalogue/add", authenticateToken, (req, res) => {
+  app.post("/api/catalogue/add", (req, res) => {
     const newProduct = req.body;
     const catalogue = JSON.parse(fs.readFileSync(cataloguePath, "utf-8"));
     catalogue.products.push(newProduct);
@@ -123,7 +123,7 @@ async function startServer() {
     res.json({ message: "Product ingested successfully", product: newProduct });
   });
 
-  app.post("/api/analyse/:sku", authenticateToken, async (req, res) => {
+  app.post("/api/analyse/:sku", async (req, res) => {
     const { sku } = req.params;
     const products = getCatalogue();
     const benchmarks = getBenchmarks();
