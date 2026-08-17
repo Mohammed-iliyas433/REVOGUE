@@ -15,6 +15,7 @@ View your app in AI Studio: https://ai.studio/apps/f89b439b-5de8-45fc-af2a-69b7c
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Copy [.env.example](.env.example) to `.env.local` and set `GROQ_API_KEY` to your Groq API key
+   - Optionally set `GROQ_MODEL` to a Groq model ID (defaults to `openai/gpt-oss-120b`)
 3. Run the app:
    `npm run dev`
