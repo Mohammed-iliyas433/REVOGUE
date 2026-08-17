@@ -9,7 +9,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import cookieParser from "cookie-parser";
 
-dotenv.config();
+dotenv.config({ override: true });
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,7 +27,53 @@ async function startServer() {
   if (!process.env.GROQ_API_KEY) {
     console.warn("GROQ_API_KEY is missing from environment variables.");
   }
+  const groqModel = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+  console.log(`Groq configured — model: ${groqModel}, API key: ${process.env.GROQ_API_KEY ? "loaded" : "missing"}`);
   const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || "missing" });
+
+  const callGroqPipeline = async (prompt) => {
+    const maxAttempts = 3;
+    let lastError;
+
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        const response = await groq.chat.completions.create({
+          model: groqModel,
+          messages: [
+            {
+              role: "system",
+              content: "Respond with valid JSON only. Match the requested schema exactly with no markdown or extra text.",
+            },
+            { role: "user", content: prompt },
+          ],
+          response_format: { type: "json_object" },
+          temperature: 0.1,
+          max_tokens: 1500,
+        });
+
+        const data = JSON.parse(response.choices[0].message.content);
+        if (
+          !data?.agent1?.reasoning ||
+          !Array.isArray(data?.agent2?.strategy) ||
+          data.agent2.strategy.length === 0 ||
+          !data?.agent3 ||
+          !data?.agent4?.narrative
+        ) {
+          throw new Error("Invalid pipeline response structure");
+        }
+
+        return data;
+      } catch (error) {
+        lastError = error;
+        console.warn(`Groq pipeline attempt ${attempt}/${maxAttempts} failed:`, error.message || error);
+        if (attempt < maxAttempts) {
+          await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+        }
+      }
+    }
+
+    throw lastError;
+  };
 
   // --- Mock Database (Persisted in JSON for POC) ---
   const usersPath = path.join(__dirname, "src", "users.json");
@@ -171,16 +217,7 @@ async function startServer() {
       }
       `;
 
-      const response = await groq.chat.completions.create({
-        model: "llama-3.3-70b-versatile",
-        messages: [{ role: "user", content: fullPipelinePrompt }],
-        response_format: { type: "json_object" },
-        temperature: 0.1,
-        max_tokens: 1000
-      });
-
-      const content = response.choices[0].message.content;
-      const data = JSON.parse(content);
+      const data = await callGroqPipeline(fullPipelinePrompt);
 
       // Post-process math for Agent 4 to ensure consistency
       const rescuedUnits = data.agent2.strategy.reduce((acc, s) => acc + s.units, 0);
@@ -210,9 +247,21 @@ async function startServer() {
 
     } catch (error) {
       console.error("AI Pipeline Error:", error);
+      const isModelNotFound =
+        error.status === 404 ||
+        error.message?.includes("model_not_found") ||
+        error.message?.includes("does not exist");
+      const isJsonValidateFailed =
+        error.message?.includes("json_validate_failed") ||
+        error.message?.includes("Invalid pipeline response structure");
+
       res.status(500).json({ 
         message: error.message?.includes("API key") 
-          ? "Invalid Intelligence Key. Check Terminal Configuration." 
+          ? "Invalid Intelligence Key. Check Terminal Configuration."
+          : isModelNotFound
+          ? "Configured Groq model is unavailable or deprecated. Update GROQ_MODEL in .env (recommended: openai/gpt-oss-120b)."
+          : isJsonValidateFailed
+          ? "Groq could not produce valid pipeline JSON. Please retry the analysis."
           : "Protocol Timeout. Re-initializing Recovery Terminal..." 
       });
     }
